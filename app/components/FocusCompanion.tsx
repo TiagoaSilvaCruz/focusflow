@@ -16,6 +16,7 @@ function makeMaterial(color: number, roughness = 0.52) {
 
 function addSphere(
   parent: THREE.Object3D,
+  
   material: THREE.Material,
   position: [number, number, number],
   scale: [number, number, number],
