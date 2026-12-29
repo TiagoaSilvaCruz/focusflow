@@ -1,36 +1,43 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# FocusFlow
 
-## Getting Started
+Projeto separado em duas partes:
 
-First, run the development server:
+- `FRONTEND/focusflow` — interface Next.js
+- `BACKEND` — serviço local Node.js/Express para backup manual
+- `docs` — arquitetura, MVP, requisitos e roadmap
+
+## Iniciar pela Área de Trabalho
+
+Execute o atalho **FocusFlow** na Área de Trabalho. Ele inicia os serviços que ainda não estiverem rodando e abre o app no Chrome (ou no navegador padrão disponível).
+
+O script de inicialização fica em `scripts/start-focusflow.sh`; os logs ficam em `~/.local/state/focusflow/logs/`.
+
+## Executar frontend
 
 ```bash
+cd FRONTEND
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Acesse http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Se o backend estiver em outra porta, copie `FRONTEND/focusflow/.env.example` para `.env.local`, altere `NEXT_PUBLIC_BACKEND_URL` e reinicie o frontend.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Executar backend
 
-## Learn More
+```bash
+cd BACKEND
+npm run dev
+```
 
-To learn more about Next.js, take a look at the following resources:
+A API fica disponível em http://localhost:3001/api/health.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Mantenha esse terminal aberto enquanto usa o backend. Inicie o serviço uma vez; outra instância não consegue reutilizar a mesma porta. Os dados ficam em `BACKEND/data/state.json` e não devem ser publicados.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Endpoints:
 
-## Deploy on Vercel
+- `GET /api/health` — estado do serviço
+- `GET /api/state` — obter backup local
+- `PUT /api/state` — gravar backup local
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+O frontend usa LocalStorage como fonte principal. No painel, a seção **Backup local** envia ou restaura os dados manualmente. Login e sincronização pela internet ainda não estão habilitados.

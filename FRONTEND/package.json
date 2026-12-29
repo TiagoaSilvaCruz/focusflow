@@ -1,0 +1,11 @@
+{
+  "name": "focusflow-frontend",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "npm --prefix focusflow run dev",
+    "build": "npm --prefix focusflow run build",
+    "start": "npm --prefix focusflow run start",
+    "lint": "npm --prefix focusflow run lint"
+  }
+}
